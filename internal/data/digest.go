@@ -26,11 +26,15 @@ type DigestModelInterface interface {
 }
 
 type Digest struct {
-	Window      string       `json:"window"`
-	From        time.Time    `json:"from"`
-	To          time.Time    `json:"to"`
+	MetaData    *MetaData    `json:"meta_data"`
 	Funnel      *Funnel      `json:"funnel"`
 	GhostCohort *GhostCohort `json:"all_time_ghost_cohort,omitempty"`
+}
+
+type MetaData struct {
+	Window string    `json:"window"`
+	From   time.Time `json:"from"`
+	To     time.Time `json:"to"`
 }
 
 type Funnel struct {
@@ -74,8 +78,11 @@ func (m DigestModel) GetDigest(userId int64, from, to time.Time) (*Digest, error
 	}
 
 	var digest Digest
-	digest.From = from
-	digest.To = to
+	digest.MetaData = &MetaData{
+		Window: to.Sub(from).String(),
+		From:   from,
+		To:     to,
+	}
 	digest.Funnel = funnel
 	digest.GhostCohort = ghostCohort
 

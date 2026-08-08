@@ -18,9 +18,11 @@ func (m MockDigestModel) GetDigest(userID int64, from, to time.Time) (*data.Dige
 	rate := data.Rate(25.0)
 
 	return &data.Digest{
-		Window: "7d",
-		From:   from,
-		To:     to,
+		MetaData: &data.MetaData{
+			Window: "7d",
+			From:   from,
+			To:     to,
+		},
 		Funnel: &data.Funnel{
 			Applied:      20,
 			Replied:      6,
