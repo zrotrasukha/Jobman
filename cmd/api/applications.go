@@ -14,7 +14,7 @@ import (
 func (app *application) CreateApplicationHandler(w http.ResponseWriter, r *http.Request) {
 	var input struct {
 		UsersID           int64       `json:"users_id"`
-		Company_name      string      `json:"company_name"`
+		CompanyName       string      `json:"company_name"`
 		RoleTitle         string      `json:"role_title"`
 		AppliedAt         string      `json:"applied_at"`
 		LastCommunication string      `json:"last_communication"`
@@ -42,7 +42,7 @@ func (app *application) CreateApplicationHandler(w http.ResponseWriter, r *http.
 	}
 
 	var application = &data.JobApplication{
-		CompanyName: input.Company_name,
+		CompanyName: input.CompanyName,
 		RoleTitle:   input.RoleTitle,
 		Status:      input.Status,
 		Notes:       input.Notes,
